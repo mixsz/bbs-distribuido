@@ -1,4 +1,4 @@
-# bbs-distribuido
+# BBS-distribuido
 
 Sistema de troca de mensagens instantâneas no estilo BBS/IRC, feito para a disciplina de Sistemas Paralelos e Distribuídos. Bots criam canais, publicam mensagens e assinam canais, e vários servidores atendem os bots. O projeto foi feito com duas linguagens (Python e Java), com servidor e bot nas duas, e os componentes de uma linguagem conversam normalmente com os da outra.
 
