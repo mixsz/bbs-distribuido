@@ -52,7 +52,7 @@ Para testar a reeleição, derrube o coordenador com `docker stop servidor-x` (t
 - **Eleição:** o coordenador é o servidor ativo de maior rank, escolhido pelo algoritmo do valentão (Bully). Um servidor que percebe que o coordenador não responde pede eleição aos servidores de rank maior (`REQ: eleição`, `REP: OK`). Se ninguém de rank maior responde, ele se declara coordenador e publica o próprio nome no tópico `servers`. Cada servidor guarda numa variável o nome do coordenador. Quem recebe o anúncio de um servidor de rank menor que o seu abre uma nova eleição (ou, se já era o coordenador, apenas reafirma o anúncio).
 - **Relógio físico:** Berkeley como visto em aula. A cada 15 mensagens de clientes, cada servidor pede a hora ao coordenador (`REQ: relógio`, `REP: hora correta`), soma metade do RTT a hora recebida e ajusta o próprio relógio. O coordenador é a referência. Os servidores Java têm desvio simulado de 4s para a sincronização aparecer nos testes.
 
-## Replicação dos dados (parte 5)
+## Replicação dos dados
 
 **Problema:** o `broker` distribui as requisições em round-robin, então cada servidor só vê parte das mensagens. Se um cai, perde-se parte do histórico. O objetivo é que todos tenham todos os dados (logins, canais e publicações).
 
